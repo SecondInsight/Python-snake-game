@@ -1,0 +1,4 @@
+# Python / pygame
+__pycache__/
+*.pyc
+highscore.json
