@@ -554,10 +554,8 @@ class Game:
         ov.fill((0, 0, 0, 160))
         screen.blit(ov, (0, 0))
         t_surf = F_HUGE.render(title, True, color)
-        gw = glow_surf(80, color[:3], alpha=70)
         tx = WIN_W//2 - t_surf.get_width()//2
         ty = WIN_H//2 - 80
-        screen.blit(gw, (WIN_W//2-80, ty-20), special_flags=pygame.BLEND_ADD)
         screen.blit(t_surf, (tx, ty))
         for i, line in enumerate(subtitle.split("\n")):
             s = F_MED.render(line, True, C["white"])
@@ -569,8 +567,6 @@ class Game:
         screen.blit(ov, (0, 0))
 
         title = F_HUGE.render("GAME OVER", True, C["glow_normal"])
-        gw    = glow_surf(80, C["glow_normal"], alpha=70)
-        screen.blit(gw, (WIN_W//2-80, WIN_H//2-130), special_flags=pygame.BLEND_ADD)
         screen.blit(title, (WIN_W//2 - title.get_width()//2, WIN_H//2 - 110))
 
         ranked = sorted(self.snakes, key=lambda s: s.score, reverse=True)
@@ -579,9 +575,6 @@ class Game:
             text  = f"#{i+1}  {label}  {s.score:05d} pts"
             col   = C["glow_bonus"] if i == 0 else C["white"]
             rs    = F_MED.render(text, True, col)
-            pygame.draw.circle(screen, s.head_color,
-                               (WIN_W//2 - rs.get_width()//2 - 14,
-                                WIN_H//2 + i*30 - 10), 6)
             screen.blit(rs, (WIN_W//2 - rs.get_width()//2, WIN_H//2 - 10 + i*30))
 
         hint = F_MED.render("SPACE restart  |  ESC menu", True, C["dim"])
